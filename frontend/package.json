@@ -1,0 +1,80 @@
+{
+  "name": "pc-store-system",
+  "version": "1.0.0",
+  "description": "PC Hardware Shop Management System",
+  "main": "src/main/main.js",
+  "author": "Antigravity",
+  "license": "MIT",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:vite\" \"npm run dev:electron\"",
+    "dev:vite": "vite",
+    "dev:electron": "wait-on http://localhost:5173 && nodemon --exec electron src/main/main.js --watch src/main",
+    "build:vite": "vite build",
+    "build": "npm run build:vite && electron-builder",
+    "build:win": "npm run build:vite && electron-builder --win",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.4.2",
+    "jspdf": "^4.1.0",
+    "jspdf-autotable": "^5.0.7",
+    "lucide-react": "^0.475.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.15.1",
+    "tailwind-merge": "^3.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.2.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^34.1.1",
+    "electron-builder": "^25.1.8",
+    "nodemon": "^3.1.9",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.pcstore.app",
+    "productName": "PC Store Management",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "dist/**/*",
+      "src/main/**/*",
+      "src/preload/**/*"
+    ],
+    "win": {
+      "target": "portable",
+      "extraResources": [
+        {
+          "from": "../backend/dist/windows/manage.exe",
+          "to": "server/dist/manage.exe"
+        },
+        {
+          "from": "../backend/db.sqlite3",
+          "to": "db.sqlite3"
+        }
+      ]
+    },
+    "linux": {
+      "target": "AppImage",
+      "extraResources": [
+        {
+          "from": "../backend/dist/manage",
+          "to": "server/dist/manage"
+        },
+        {
+          "from": "../backend/db.sqlite3",
+          "to": "db.sqlite3"
+        }
+      ]
+    }
+  }
+}
